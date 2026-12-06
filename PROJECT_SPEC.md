@@ -32,8 +32,15 @@
 | 查读点 | 汇总时线和季节线的段数及查读状态 | 空弧或无落点仍能查证 | `node tools/check.js evidence` |
 | 印版 | 输出带毫米版面的 SVG 刻线 | 可见线只来自通过可刻区域判定的几何 | `node tools/check.js svg` |
 
+| 日内区间 | 每组赤纬输出连续状态时长 | 各状态秒数之和等于完整查询范围 | `node tools/check.js visibility-partitions` |
+| 投影判据 | 时间条与旧针影 API 的逐时几何相符 | 板背、地平线、板外三种中断独立出现 | `node tools/check.js visibility-shadow-crosscheck` |
+| 窄遮挡 | 解析分段捕获亚分钟遮挡 | 窄区间在分钟采样之间时仍会出现 | `node tools/check.js visibility-narrow-zone` |
+| 遮挡并集 | 叠置矩形不重复扣除时长 | 无面积矩形被拒绝 | `node tools/check.js visibility-overlap-union` |
+
 ## 接口
 
 `GET /api/gnomon-plot/demo` 返回示例。`POST /api/gnomon-plot/run` 接收 `application/json`，参数越界或不满足领域约束时返回 `422`，畸形 JSON 返回 `400`。
 
 项目不引入通用测试套件。每项生产检查从示例和固定变体驱动已有业务入口。
+
+`GET /api/gnomon-plot/analysis-example` 提供「季节可读区间」示例。`POST /api/gnomon-plot/analysis` 执行分析并返回结果。

@@ -1,3 +1,4 @@
+import { mountAnalysis } from './analysis-panel.js';
 import { fetchDemo, submit } from './api.js';
 import { byId } from './dom.js';
 import { exclusive } from './busy.js';
@@ -36,3 +37,5 @@ canvas.onclick = event => {
   byId('inspect').textContent = inside ? `板面坐标 ${u.toFixed(1)}，${v.toFixed(1)} mm` : '光标在刻板外';
 };
 reset();
+
+mountAnalysis({ hidden: [], fromCurrent: () => ({ plate: fromFields() }) });

@@ -212,6 +212,64 @@
       "id": "browser",
       "path": "web/app.js",
       "responsibility": "从用户控件或文件接收输入，呈现领域输出并发起下载"
+    },
+    {
+      "id": "analysis",
+      "path": "domain/analysis.js",
+      "symbols": [
+        "analyze",
+        "example"
+      ],
+      "used_by": [
+        "visibility-partitions",
+        "visibility-shadow-crosscheck",
+        "visibility-narrow-zone",
+        "visibility-overlap-union"
+      ],
+      "responsibility": "核验请求并编排季节可读区间"
+    },
+    {
+      "id": "daily-boundaries",
+      "path": "domain/visibility/constraints.js",
+      "symbols": [
+        "dailySun",
+        "dailyBoundaries"
+      ],
+      "used_by": [
+        "visibility-partitions",
+        "visibility-shadow-crosscheck",
+        "visibility-narrow-zone",
+        "visibility-overlap-union"
+      ],
+      "responsibility": "求太阳向量和边界的解析系数"
+    },
+    {
+      "id": "day-intervals",
+      "path": "domain/visibility/intervals.js",
+      "symbols": [
+        "dayIntervals"
+      ],
+      "used_by": [
+        "visibility-partitions",
+        "visibility-shadow-crosscheck",
+        "visibility-narrow-zone",
+        "visibility-overlap-union"
+      ],
+      "responsibility": "按交叉时刻分段并统计各状态分钟数"
+    },
+    {
+      "id": "visibility-chart",
+      "path": "domain/visibility/chart.js",
+      "symbols": [
+        "visibilityChart"
+      ],
+      "used_by": [
+        "visibility-partitions",
+        "visibility-shadow-crosscheck",
+        "visibility-narrow-zone",
+        "visibility-overlap-union"
+      ],
+      "responsibility": "绘制与区间共用时间轴的 SVG 图表"
     }
   ],
   "workflows": [
@@ -404,6 +462,94 @@
       "success": "输出带毫米版面的 SVG 刻线",
       "failure": "可见线只来自通过可刻区域判定的几何",
       "verification": "node tools/check.js svg"
+    },
+    {
+      "id": "visibility-partitions",
+      "name": "日内区间",
+      "entry": "POST /api/gnomon-plot/analysis",
+      "module_ids": [
+        "analysis",
+        "daily-boundaries",
+        "day-intervals",
+        "visibility-chart",
+        "plate",
+        "shadow",
+        "sun"
+      ],
+      "steps": [
+        "校验当前素材和分析配置",
+        "针对多赤纬比较指定板在同一真太阳时范围的可读区间",
+        "返回可核对的结果及中间证据"
+      ],
+      "success": "每组赤纬输出连续状态时长",
+      "failure": "各状态秒数之和等于完整查询范围",
+      "verification": "node tools/check.js visibility-partitions"
+    },
+    {
+      "id": "visibility-shadow-crosscheck",
+      "name": "投影判据",
+      "entry": "POST /api/gnomon-plot/analysis",
+      "module_ids": [
+        "analysis",
+        "daily-boundaries",
+        "day-intervals",
+        "visibility-chart",
+        "plate",
+        "shadow",
+        "sun"
+      ],
+      "steps": [
+        "校验当前素材和分析配置",
+        "针对多赤纬比较指定板在同一真太阳时范围的可读区间",
+        "返回可核对的结果及中间证据"
+      ],
+      "success": "时间条与旧针影 API 的逐时几何相符",
+      "failure": "板背、地平线、板外三种中断独立出现",
+      "verification": "node tools/check.js visibility-shadow-crosscheck"
+    },
+    {
+      "id": "visibility-narrow-zone",
+      "name": "窄遮挡",
+      "entry": "POST /api/gnomon-plot/analysis",
+      "module_ids": [
+        "analysis",
+        "daily-boundaries",
+        "day-intervals",
+        "visibility-chart",
+        "plate",
+        "shadow",
+        "sun"
+      ],
+      "steps": [
+        "校验当前素材和分析配置",
+        "针对多赤纬比较指定板在同一真太阳时范围的可读区间",
+        "返回可核对的结果及中间证据"
+      ],
+      "success": "解析分段捕获亚分钟遮挡",
+      "failure": "窄区间在分钟采样之间时仍会出现",
+      "verification": "node tools/check.js visibility-narrow-zone"
+    },
+    {
+      "id": "visibility-overlap-union",
+      "name": "遮挡并集",
+      "entry": "POST /api/gnomon-plot/analysis",
+      "module_ids": [
+        "analysis",
+        "daily-boundaries",
+        "day-intervals",
+        "visibility-chart",
+        "plate",
+        "shadow",
+        "sun"
+      ],
+      "steps": [
+        "校验当前素材和分析配置",
+        "针对多赤纬比较指定板在同一真太阳时范围的可读区间",
+        "返回可核对的结果及中间证据"
+      ],
+      "success": "叠置矩形不重复扣除时长",
+      "failure": "无面积矩形被拒绝",
+      "verification": "node tools/check.js visibility-overlap-union"
     }
   ],
   "complexity": {
@@ -417,7 +563,11 @@
       "把不同真太阳时的点分组绘制季节弧",
       "按指定真太阳时与赤纬查出阴影点或拒绘原因",
       "汇总时线和季节线的段数及查读状态",
-      "输出带毫米版面的 SVG 刻线"
+      "输出带毫米版面的 SVG 刻线",
+      "针对多赤纬比较指定板在同一真太阳时范围的可读区间",
+      "求太阳向量和边界的解析系数",
+      "按交叉时刻分段并统计各状态分钟数",
+      "绘制与区间共用时间轴的 SVG 图表"
     ]
   }
 }

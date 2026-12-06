@@ -51,6 +51,22 @@
     {
       "workflow_id": "svg",
       "command": "node tools/check.js svg"
+    },
+    {
+      "workflow_id": "visibility-partitions",
+      "command": "node tools/check.js visibility-partitions"
+    },
+    {
+      "workflow_id": "visibility-shadow-crosscheck",
+      "command": "node tools/check.js visibility-shadow-crosscheck"
+    },
+    {
+      "workflow_id": "visibility-narrow-zone",
+      "command": "node tools/check.js visibility-narrow-zone"
+    },
+    {
+      "workflow_id": "visibility-overlap-union",
+      "command": "node tools/check.js visibility-overlap-union"
     }
   ]
 }
