@@ -1,0 +1,423 @@
+{
+  "project_shape": "fullstack",
+  "name": "斜面晷线台",
+  "modules": [
+    {
+      "id": "settings",
+      "path": "domain/settings.js",
+      "symbols": [
+        "settings"
+      ],
+      "used_by": [
+        "setup"
+      ],
+      "responsibility": "把装配尺寸转入可计算的板面和针尖"
+    },
+    {
+      "id": "plate",
+      "path": "domain/plate.js",
+      "symbols": [
+        "plate",
+        "contains"
+      ],
+      "used_by": [
+        "setup",
+        "frame",
+        "clipping",
+        "readout",
+        "svg"
+      ],
+      "responsibility": "把装配尺寸转入可计算的板面和针尖。为任意板面法线构建正交局部坐标。按板面矩形裁切相邻有效投影。按指定真太阳时与赤纬查出阴影点或拒绘原因。输出带毫米版面的 SVG 刻线"
+    },
+    {
+      "id": "gnomon",
+      "path": "domain/gnomon.js",
+      "symbols": [
+        "tip"
+      ],
+      "used_by": [
+        "setup",
+        "frame"
+      ],
+      "responsibility": "把装配尺寸转入可计算的板面和针尖。为任意板面法线构建正交局部坐标"
+    },
+    {
+      "id": "run",
+      "path": "domain/run.js",
+      "symbols": [
+        "run"
+      ],
+      "used_by": [
+        "setup",
+        "frame",
+        "sunlight",
+        "facing",
+        "clipping",
+        "hour",
+        "seasonal",
+        "readout",
+        "evidence",
+        "svg"
+      ],
+      "responsibility": "驱动该仓对外前端和 API 的领域计算，组装呈现及导出结果"
+    },
+    {
+      "id": "vector",
+      "path": "domain/vector.js",
+      "symbols": [
+        "cross"
+      ],
+      "used_by": [
+        "frame"
+      ],
+      "responsibility": "为任意板面法线构建正交局部坐标"
+    },
+    {
+      "id": "sun",
+      "path": "domain/sun.js",
+      "symbols": [
+        "sunlight"
+      ],
+      "used_by": [
+        "sunlight",
+        "facing"
+      ],
+      "responsibility": "依据纬度、赤纬、真太阳时计算入射向量。裁决地平线、板背和正面之间的可投区域"
+    },
+    {
+      "id": "angles",
+      "path": "domain/angles.js",
+      "symbols": [
+        "radians"
+      ],
+      "used_by": [
+        "sunlight"
+      ],
+      "responsibility": "依据纬度、赤纬、真太阳时计算入射向量"
+    },
+    {
+      "id": "shadow",
+      "path": "domain/shadow.js",
+      "symbols": [
+        "shadow"
+      ],
+      "used_by": [
+        "sunlight",
+        "facing",
+        "readout"
+      ],
+      "responsibility": "依据纬度、赤纬、真太阳时计算入射向量。裁决地平线、板背和正面之间的可投区域。按指定真太阳时与赤纬查出阴影点或拒绘原因"
+    },
+    {
+      "id": "segments",
+      "path": "domain/segments.js",
+      "symbols": [
+        "segments"
+      ],
+      "used_by": [
+        "facing",
+        "clipping",
+        "hour",
+        "seasonal",
+        "evidence",
+        "svg"
+      ],
+      "responsibility": "裁决地平线、板背和正面之间的可投区域。按板面矩形裁切相邻有效投影。将固定真太阳时、不同赤纬的有效投影绘成时线。把不同真太阳时的点分组绘制季节弧。汇总时线和季节线的段数及查读状态。输出带毫米版面的 SVG 刻线"
+    },
+    {
+      "id": "clip",
+      "path": "domain/clip.js",
+      "symbols": [
+        "clipSegment"
+      ],
+      "used_by": [
+        "clipping"
+      ],
+      "responsibility": "按板面矩形裁切相邻有效投影"
+    },
+    {
+      "id": "hour-lines",
+      "path": "domain/hour-lines.js",
+      "symbols": [
+        "hourLines"
+      ],
+      "used_by": [
+        "hour"
+      ],
+      "responsibility": "将固定真太阳时、不同赤纬的有效投影绘成时线"
+    },
+    {
+      "id": "samples",
+      "path": "domain/samples.js",
+      "symbols": [
+        "sample"
+      ],
+      "used_by": [
+        "hour",
+        "seasonal"
+      ],
+      "responsibility": "将固定真太阳时、不同赤纬的有效投影绘成时线。把不同真太阳时的点分组绘制季节弧"
+    },
+    {
+      "id": "season-lines",
+      "path": "domain/season-lines.js",
+      "symbols": [
+        "seasonLines"
+      ],
+      "used_by": [
+        "seasonal"
+      ],
+      "responsibility": "把不同真太阳时的点分组绘制季节弧"
+    },
+    {
+      "id": "query",
+      "path": "domain/query.js",
+      "symbols": [
+        "query"
+      ],
+      "used_by": [
+        "readout",
+        "evidence"
+      ],
+      "responsibility": "按指定真太阳时与赤纬查出阴影点或拒绘原因。汇总时线和季节线的段数及查读状态"
+    },
+    {
+      "id": "legend",
+      "path": "domain/legend.js",
+      "symbols": [
+        "describeLines"
+      ],
+      "used_by": [
+        "evidence"
+      ],
+      "responsibility": "汇总时线和季节线的段数及查读状态"
+    },
+    {
+      "id": "svg",
+      "path": "domain/svg.js",
+      "symbols": [
+        "plateSvg"
+      ],
+      "used_by": [
+        "svg"
+      ],
+      "responsibility": "输出带毫米版面的 SVG 刻线"
+    },
+    {
+      "id": "http",
+      "path": "server/routes.js",
+      "responsibility": "分发静态资源、返回示例和运行结果，将输入错误变成 HTTP 响应"
+    },
+    {
+      "id": "browser",
+      "path": "web/app.js",
+      "responsibility": "从用户控件或文件接收输入，呈现领域输出并发起下载"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "setup",
+      "name": "板架坐标",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "settings",
+        "plate",
+        "gnomon",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 settings、plate、tip 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "把装配尺寸转入可计算的板面和针尖",
+      "failure": "退化尺寸或超界输入被拒绝",
+      "verification": "node tools/check.js setup"
+    },
+    {
+      "id": "frame",
+      "name": "针尖",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "plate",
+        "vector",
+        "gnomon",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 plate、cross、tip 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "为任意板面法线构建正交局部坐标",
+      "failure": "水平和竖直极限姿态都需保持局部两轴",
+      "verification": "node tools/check.js frame"
+    },
+    {
+      "id": "sunlight",
+      "name": "太阳向量",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "sun",
+        "angles",
+        "shadow",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 sunlight、radians、shadow 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "依据纬度、赤纬、真太阳时计算入射向量",
+      "failure": "太阳在当地水平线以下时没有刻点",
+      "verification": "node tools/check.js sunlight"
+    },
+    {
+      "id": "facing",
+      "name": "正面判定",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "shadow",
+        "sun",
+        "segments",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 shadow、sunlight、segments 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "裁决地平线、板背和正面之间的可投区域",
+      "failure": "跨无解区间不把两段硬连",
+      "verification": "node tools/check.js facing"
+    },
+    {
+      "id": "clipping",
+      "name": "板边裁切",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "clip",
+        "segments",
+        "plate",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 clipSegment、segments、contains 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "按板面矩形裁切相邻有效投影",
+      "failure": "保留在板内的子段，整段板外不出图",
+      "verification": "node tools/check.js clipping"
+    },
+    {
+      "id": "hour",
+      "name": "时线",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "hour-lines",
+        "samples",
+        "segments",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 hourLines、sample、segments 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "将固定真太阳时、不同赤纬的有效投影绘成时线",
+      "failure": "无有效投影的时线保留无刻线状态",
+      "verification": "node tools/check.js hour"
+    },
+    {
+      "id": "seasonal",
+      "name": "季节弧",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "season-lines",
+        "samples",
+        "segments",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 seasonLines、sample、segments 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "把不同真太阳时的点分组绘制季节弧",
+      "failure": "日照或板面不可用时同一弧产生分段",
+      "verification": "node tools/check.js seasonal"
+    },
+    {
+      "id": "readout",
+      "name": "报告",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "query",
+        "shadow",
+        "plate",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 query、shadow、contains 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "按指定真太阳时与赤纬查出阴影点或拒绘原因",
+      "failure": "板外结果不能标绘成板内可用点",
+      "verification": "node tools/check.js readout"
+    },
+    {
+      "id": "evidence",
+      "name": "查读点",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "legend",
+        "segments",
+        "query",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 describeLines、segments、query 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "汇总时线和季节线的段数及查读状态",
+      "failure": "空弧或无落点仍能查证",
+      "verification": "node tools/check.js evidence"
+    },
+    {
+      "id": "svg",
+      "name": "印版",
+      "entry": "POST /api/gnomon-plot/run",
+      "module_ids": [
+        "svg",
+        "segments",
+        "plate",
+        "run"
+      ],
+      "steps": [
+        "校验并解构当前操作输入",
+        "通过 plateSvg、segments、plate 生成领域结果",
+        "返回可由界面、预览或导出读取的结果"
+      ],
+      "success": "输出带毫米版面的 SVG 刻线",
+      "failure": "可见线只来自通过可刻区域判定的几何",
+      "verification": "node tools/check.js svg"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "把装配尺寸转入可计算的板面和针尖",
+      "为任意板面法线构建正交局部坐标",
+      "依据纬度、赤纬、真太阳时计算入射向量",
+      "裁决地平线、板背和正面之间的可投区域",
+      "按板面矩形裁切相邻有效投影",
+      "将固定真太阳时、不同赤纬的有效投影绘成时线",
+      "把不同真太阳时的点分组绘制季节弧",
+      "按指定真太阳时与赤纬查出阴影点或拒绘原因",
+      "汇总时线和季节线的段数及查读状态",
+      "输出带毫米版面的 SVG 刻线"
+    ]
+  }
+}
